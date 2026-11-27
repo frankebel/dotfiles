@@ -91,6 +91,19 @@ spr() {
         && cd "$PROJECTDIR/$dir" && l
 }
 
+# yazi: cd to its last directory on quit with `q` (`Q` stays)
+y() {
+    # shellcheck disable=SC3043
+    local tmp cwd
+    tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+    command yazi "$@" --cwd-file="$tmp"
+    cwd="$(cat -- "$tmp")"
+    command rm -f -- "$tmp"
+    if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+        cd -- "$cwd" || return
+    fi
+}
+
 # Uncategorized
 alias claude='"$PI_CODING_AGENT_DIR/npm/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude"' # bundled with pi-claude-bridge
 alias ff='firefox'
