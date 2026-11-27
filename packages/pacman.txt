@@ -119,6 +119,7 @@ xdg-user-dirs
 xorg-xauth
 xorg-xev
 xournalpp
+yazi
 yt-dlp
 zathura
 zathura-pdf-mupdf

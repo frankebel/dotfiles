@@ -1,0 +1,4 @@
+# See https://yazi-rs.github.io/docs/configuration/yazi
+
+[plugin]
+prepend_previewers = [{ url = "*/", run = "dir-preview" }]
