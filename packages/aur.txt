@@ -7,4 +7,3 @@ pi
 shellcheck-bin
 tessen
 yay
-zotero-bin

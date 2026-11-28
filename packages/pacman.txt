@@ -126,6 +126,7 @@ zathura-pdf-mupdf
 zathura-ps
 zbar
 zip
+zotero
 zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
