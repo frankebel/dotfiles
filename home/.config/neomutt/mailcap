@@ -1,5 +1,6 @@
 application/pdf; zathura %s
 image/*; imv %s
+text/calendar; khal printics %s; copiousoutput
 text/html; xdg-open %s; nametemplate=%s.html
 text/html; w3m -dump -T text/html -I %{charset} -cols 200 %s; copiousoutput; nametemplate=%s.html
 video/mp4; mpv %s
