@@ -1,0 +1,5 @@
+#!/bin/sh
+# Import an .ics from stdin into a khal calendar picked with fzf.
+
+calendar=$(khal printcalendars | grep -vx 'birthdays' | fzf --no-multi --prompt='calendar> ') || exit
+khal import --batch --include-calendar="$calendar"
