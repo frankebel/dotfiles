@@ -11,6 +11,7 @@ other_email=frank.ebel@tuwien.ac.at
 
 [new]
 ignore=.mbsyncstate;.uidvalidity;
+tags=new;unread;inbox;
 
 [search]
 exclude_tags=deleted;spam;

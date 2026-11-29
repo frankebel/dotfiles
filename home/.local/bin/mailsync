@@ -3,4 +3,5 @@
 
 mbsync "${1:---all}" || exit
 notmuch new || exit
+mail_notify
 pkill -RTMIN+5 waybar || true

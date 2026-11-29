@@ -1,0 +1,12 @@
+#!/bin/sh
+# Mail notification with account as title, subject as text.
+
+for account in mailbox tuw; do
+    notmuch show --format=json --body=false --entire-thread=false "tag:new and folder:$account/INBOX" \
+        | jq -r '.. | .headers?.Subject? // empty' \
+        | sed 's/\\/\\\\/g; s/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' \
+        | while read -r subject; do
+            notify-send -- "$account" "$subject"
+        done
+done
+notmuch tag -new -- tag:new
