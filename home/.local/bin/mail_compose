@@ -1,0 +1,5 @@
+#!/bin/sh
+# Compose a mail to a mailto: URL from an account picked with fzf.
+
+account=$(printf 'mailbox\ntuw\n' | fzf --no-multi --prompt='account> ') || exit
+exec neomutt -e "source $XDG_CONFIG_HOME/neomutt/account.$account" "$1"
