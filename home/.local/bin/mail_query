@@ -1,0 +1,11 @@
+#!/bin/sh
+# Query addresses for neomutt: khard contacts first, then everyone I wrote to.
+
+{
+    khard email --parsable "$1"
+    notmuch address --output=recipients --format=json \
+        from:"$(notmuch config get user.primary_email)" \
+        from:"$(notmuch config get user.other_email)" \
+        | jq -r --arg q "$1" \
+            '.[] | select((.name + " " + .address) | ascii_downcase | contains($q | ascii_downcase)) | [.address, .name, "sent"] | @tsv'
+} | awk -F '\t' '!seen[tolower($1)]++'
