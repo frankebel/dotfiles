@@ -20,6 +20,17 @@
     ],
     "hyprland/workspaces": {
         "all-outputs": true,
+        // program status (OSC 7501) that ~/.config/kitty/program_status_watcher.py
+        // puts in front of kitty's title, in the colors of mocha.css
+        "format": "{name}{windows}",
+        "format-window-separator": "", // windows without a status add nothing
+        "window-rewrite-default": "",
+        "window-rewrite": {
+            "class<kitty> title<.*>": " <span color='#fab387'></span>", // blocked, peach
+            "class<kitty> title<.*>": " <span color='#f38ba8'></span>", // error, red
+            "class<kitty> title<.*>": " <span color='#a6e3a1'></span>", // done, green
+            "class<kitty> title<.*>": " <span color='#7f849c'></span>", // working, overlay1
+        },
     },
     "tray": {
         // "icon-size": 21,
