@@ -7,6 +7,7 @@ set index_format = '%4C %Z %{%FT%R} %-15.15L %s'
 set date_format = '!%FT%R'
 set sort = 'reverse-date'
 set mark_old = 'no'
+set maildir_check_cur
 set markers = 'no'
 set reverse_name
 set mailcap_path = "$XDG_CONFIG_HOME/neomutt/mailcap"

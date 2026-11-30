@@ -4,7 +4,7 @@
 # double quotes without expansion replaced with single quotes
 
 color normal      default default         # Text is "Text"
-color index       color2 default ~N       # New Messages are Green
+color index       color2 default ~U       # Unread Messages are Green
 color index       color1 default ~F       # Flagged messages are Red
 color index       color13 default ~T      # Tagged Messages are Red
 color index       color1 default ~D       # Messages to delete are Red
