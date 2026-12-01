@@ -17,8 +17,12 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 -- Create directories when saving files
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = augroup,
-  callback = function()
-    local dir = vim.fn.expand("<afile>:p:h")
+  callback = function(args)
+    -- Skip buffers that are not files on disk, such as oil://
+    if vim.bo[args.buf].buftype ~= "" then
+      return
+    end
+    local dir = vim.fn.fnamemodify(args.file, ":p:h")
     if vim.fn.isdirectory(dir) == 0 then
       vim.fn.mkdir(dir, "p")
     end
