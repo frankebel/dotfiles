@@ -30,6 +30,7 @@ hypridle
 hyprland
 hyprlock
 hyprsunset
+imagemagick
 imv
 inkscape
 isync
