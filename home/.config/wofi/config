@@ -1,5 +1,7 @@
 # vim: ft=confini
 # See wofi(5)
 
+matching=fuzzy
+insensitive=true
 key_forward=Ctrl-n
 key_backward=Ctrl-p
