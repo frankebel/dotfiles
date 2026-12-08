@@ -19,7 +19,7 @@
     "claude-bridge/claude-opus-5-5": "high"
   },
   "packages": [
-    "git:github.com/ayghri/i-have-adhd@v0.4.1",
+    "git:github.com/ayghri/i-have-adhd@v0.5.0",
     "npm:@dietrichgebert/ponytail",
     "npm:pi-claude-bridge",
     "npm:pi-web-access"
