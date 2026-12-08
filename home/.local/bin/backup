@@ -1,0 +1,43 @@
+#!/bin/sh
+# Back up personal data to the restic repository on the backup SSD.
+# A directory containing `.nobackup` is skipped.
+# Snapshots are grouped by host only,
+# so editing the paths below does not leave old snapshots unpruned.
+
+export RESTIC_REPOSITORY='/mnt/backup/restic'
+export RESTIC_PASSWORD_COMMAND='pass show devices/restic'
+
+fail() {
+    notify-send --urgency=critical -- 'Backup failed' "$1, see journalctl --user -u backup"
+    exit 1
+}
+
+restic backup \
+    --exclude-caches \
+    --exclude-if-present='.nobackup' \
+    --group-by='host' \
+    --retry-lock='5m' \
+    "$HOME/data" \
+    "$HOME/.ssh" \
+    "$HOME/.config" \
+    "$HOME/.local/share/gnupg" \
+    "$HOME/.local/share/pass" \
+    "$HOME/.local/share/zotero" \
+    "$HOME/.local/share/keyrings" \
+    "$HOME/.local/share/khal" \
+    || fail 'restic backup'
+
+restic forget \
+    --group-by='host' \
+    --retry-lock='5m' \
+    --keep-hourly=24 \
+    --keep-daily=7 \
+    --keep-weekly=4 \
+    --keep-monthly=12 \
+    --prune \
+    || fail 'restic forget'
+
+restic check \
+    --read-data-subset='1%' \
+    --retry-lock='5m' \
+    || fail 'restic check'

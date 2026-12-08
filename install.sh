@@ -74,6 +74,7 @@ stow --dir="$HOME/data/projects/dotfiles" --target="$HOME" home
 # Remove bash files
 rm ~/.bash*
 
+[ "$group" = desktop ] && systemctl enable --user backup.timer
 systemctl enable --user goimapnotify@mailbox.service
 systemctl enable --user goimapnotify@tuw.service
 systemctl enable --user mailsync.timer

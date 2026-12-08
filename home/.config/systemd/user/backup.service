@@ -1,0 +1,8 @@
+# See systemd.service(5)
+
+[Unit]
+Description=Back up personal data with restic
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/backup

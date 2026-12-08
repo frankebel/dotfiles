@@ -1,0 +1,11 @@
+# See systemd.timer(5)
+
+[Unit]
+Description=Back up personal data with restic
+
+[Timer]
+OnCalendar=hourly
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target

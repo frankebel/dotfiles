@@ -2,3 +2,4 @@ amd-ucode
 android-tools
 hplip
 piper
+restic
