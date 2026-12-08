@@ -17,3 +17,5 @@ tags=new;unread;inbox;
 exclude_tags=deleted;spam;
 
 [maildir]
+# before setting this to true, remove `unread` from messages whose files have the S flag
+synchronize_flags=false
