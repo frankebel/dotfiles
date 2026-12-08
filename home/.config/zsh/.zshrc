@@ -66,6 +66,9 @@ setopt SHARE_HISTORY
 setopt HIST_EXPIRE_DUPS_FIRST
 setopt HIST_IGNORE_SPACE
 
+# Input/Output
+setopt INTERACTIVE_COMMENTS
+
 # Zle
 setopt NO_BEEP
 
