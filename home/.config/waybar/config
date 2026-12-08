@@ -10,6 +10,7 @@
     ],
     "modules-center": [
         "clock",
+        "custom/calendar",
     ],
     "modules-right": [
         "tray",
@@ -63,6 +64,14 @@
         "format-full": "{icon}",
         "format-time": "{H}:{m}",
         "format-icons": [" ", " ", " ", " ", " "],
+    },
+    "custom/calendar": {
+        "exec": "~/.config/waybar/custom/calendar.sh",
+        "interval": 60,
+        "escape": true, // titles may contain & or <
+        "format": " {}",
+        "return-type": "json",
+        "on-click": "kitty ikhal",
     },
     "custom/mail": {
         "exec": "~/.config/waybar/custom/mail.sh",
