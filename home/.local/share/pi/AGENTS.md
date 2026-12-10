@@ -29,6 +29,11 @@
 
 - Dotfiles (incl. shell env) are synced to the SLURM cluster,
   so environment variables are available on every host.
+- After I log in to `musica` or `vsc5` once,
+  you can reach them non-interactively with plain `ssh <host>`.
+  Never pass `-o BatchMode=yes` to `vsc5`:
+  it disables the keyboard-interactive step that the valid OTP passes silently.
+  Wrap calls in `timeout` and use `< /dev/null`, so a missing login fails instead of hanging.
 - When a developer tool is missing,
   tell me and name the official Arch package to install with `pacman`.
   Never install it yourself.
