@@ -19,7 +19,10 @@ vim.keymap.set("v", "<", "<gv", { desc = "Shift left" })
 vim.keymap.set("v", ">", ">gv", { desc = "Shift right" })
 
 -- Search
-vim.keymap.set("n", "<esc>", "<cmd>nohlsearch<cr>", { desc = "Escape and clear hlsearch" })
+vim.keymap.set("n", "<esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Escape, clear hlsearch and multicursors" })
 
 -- Toggle options
 vim.keymap.set("n", "<leader>ow", "<cmd>set invwrap<cr>", { desc = "Toggle wrap" })

@@ -53,9 +53,9 @@ iron.setup({
 
       -- resize windows
       for win in vim.iter(code_wins) do
-        vim.api.nvim_win_set_width(win, width)
+        vim.api.nvim_win_resize(win, width, -1)
       end
-      vim.api.nvim_win_set_width(repl, repl_w)
+      vim.api.nvim_win_resize(repl, repl_w, -1)
 
       return repl
     end,

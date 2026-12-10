@@ -103,8 +103,8 @@ if ! installed juliaup "$V"; then
 fi
 
 # nvim
-V='0.12.5'
-S='9e4a0e9c2aebbcf1eb5f6cdf645b460c9249f517650d0191170f9f152ecfd721'
+V='0.13.0'
+S='5d6e30297dfa0743af165c2487039cc620836b6f25975ea30547e0defcbb2e76'
 if ! installed nvim "$V"; then
     printf 'nvim %s\n' "$V"
     dl nvim.tgz "https://github.com/neovim/neovim-releases/releases/download/v$V/nvim-linux-x86_64.tar.gz" "$S"
