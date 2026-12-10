@@ -1,6 +1,15 @@
 #!/bin/sh
 # Sync mail and dependencies.
 
+# skip if offline, or if gpg key is locked and no terminal can prompt
+nm-online -q -t 0 || exit 0
+if ! [ -t 0 ] && ! gpg --batch --pinentry-mode error --decrypt \
+    "$PASSWORD_STORE_DIR/mail/mailbox.gpg" > /dev/null 2>&1; then
+    id=7996 # Random, but unique
+    notify-send --urgency=critical -r "$id" -- 'Mail not synced' 'gpg key is locked'
+    exit 0
+fi
+
 mbsync "${1:---all}" || exit
 notmuch new || exit
 mail_notify
