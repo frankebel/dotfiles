@@ -11,5 +11,14 @@ HISTSIZE=10000
 # shellcheck source=/dev/null
 [ -f /opt/spack/share/spack/setup-env.sh ] && . /opt/spack/share/spack/setup-env.sh
 
+# site hooks, e.g. MUSICA
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        # shellcheck source=/dev/null
+        [ -f "$rc" ] && . "$rc"
+    done
+    unset rc
+fi
+
 # fallback aliases
 command -v eza > /dev/null 2>&1 || alias l='ls --almost-all --human-readable -l'
