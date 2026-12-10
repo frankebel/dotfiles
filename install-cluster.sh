@@ -180,18 +180,19 @@ if ! installed stylua "$V"; then
     mv "$TMP/stylua" "$DEST/stylua"
 fi
 
-# tree-sitter: no upstream release links old glibc.
-# Pull the conda-forge compat build.
+# tree-sitter with fallback conda for old glibc
 V='0.26.13'
-S='2b901c05f06e10690d21d4355a2375e3d2cd587e1444968aac113f9a9d640603'
+S='c9c8bef027658d60249ca4fc0663578ceb2e2029346bb8702e091e20d7716475'
+S_CONDA='2b901c05f06e10690d21d4355a2375e3d2cd587e1444968aac113f9a9d640603'
 if ! installed tree-sitter "$V"; then
     printf 'tree-sitter %s\n' "$V"
-    dl ts.conda "https://conda.anaconda.org/conda-forge/linux-64/tree-sitter-cli-$V-hc7555a6_0.conda" "$S"
-    command -v zstd > /dev/null 2>&1 || {
-        printf 'tree-sitter: need the zstd binary\n' >&2
-        exit 1
-    }
-    unzip -p "$TMP/ts.conda" 'pkg-*.tar.zst' | zstd -d -c | tar -xOf - bin/tree-sitter > "$TMP/tree-sitter"
+    dl ts.gz "https://github.com/tree-sitter/tree-sitter/releases/download/v$V/tree-sitter-linux-x64.gz" "$S"
+    gunzip -c "$TMP/ts.gz" > "$TMP/tree-sitter"
+    chmod +x "$TMP/tree-sitter"
+    if ! "$TMP/tree-sitter" --version > /dev/null 2>&1; then
+        dl ts.conda "https://conda.anaconda.org/conda-forge/linux-64/tree-sitter-cli-$V-hc7555a6_0.conda" "$S_CONDA"
+        unzip -p "$TMP/ts.conda" 'pkg-*.tar.zst' | zstd -d -c | tar -xOf - bin/tree-sitter > "$TMP/tree-sitter"
+    fi
     mv "$TMP/tree-sitter" "$DEST/tree-sitter"
     chmod +x "$DEST/tree-sitter"
 fi
