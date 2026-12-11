@@ -35,6 +35,7 @@ macro index,pager ga '<change-folder>=Archive<Enter>' 'go to Archive'
 macro index,pager gd '<change-folder>=Drafts<Enter>' 'go to Drafts'
 macro index,pager gi '<change-folder>=INBOX<Enter>' 'go to Inbox'
 
-macro index,pager Ma '<save-message>=Archive<Enter>' 'move to Archive'
+# unset resolve, otherwise clear-flag advances to the next message
+macro index,pager Ma '<enter-command>unset resolve<Enter><clear-flag>N<enter-command>set resolve<Enter><save-message>=Archive<Enter>' 'mark read and move to Archive'
 macro index,pager Md '<save-message>=Drafts<Enter>' 'move to Drafts'
 macro index,pager Mi '<save-message>=INBOX<Enter>' 'move to Inbox'

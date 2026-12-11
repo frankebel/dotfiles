@@ -31,4 +31,5 @@ alternates '@ebel.page' '@personalmail.page'
 macro index,pager gs '<change-folder>=Sent<Enter>' 'go to Sent'
 macro index,pager gt '<change-folder>=Trash<Enter>' 'go to Trash'
 macro index,pager Ms '<save-message>=Sent<Enter>' 'move to Sent'
-macro index,pager Mt '<save-message>=Trash<Enter>' 'move to Trash'
+# unset resolve, otherwise clear-flag advances to the next message
+macro index,pager Mt '<enter-command>unset resolve<Enter><clear-flag>N<enter-command>set resolve<Enter><save-message>=Trash<Enter>' 'mark read and move to Trash'

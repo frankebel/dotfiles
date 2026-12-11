@@ -31,4 +31,5 @@ set real_name = 'Frank Ebel'
 macro index,pager gs '<change-folder>=Sent^V Items<Enter>' 'go to Sent'
 macro index,pager gt '<change-folder>=Deleted^V Items<Enter>' 'go to Trash'
 macro index,pager Ms '<save-message>=Sent^V Items<Enter>' 'move to Sent'
-macro index,pager Mt '<save-message>=Deleted^V Items<Enter>' 'move to Trash'
+# unset resolve, otherwise clear-flag advances to the next message
+macro index,pager Mt '<enter-command>unset resolve<Enter><clear-flag>N<enter-command>set resolve<Enter><save-message>=Deleted^V Items<Enter>' 'mark read and move to Trash'
