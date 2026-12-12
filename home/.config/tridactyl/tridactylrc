@@ -43,6 +43,8 @@ set searchurls.yt https://www.youtube.com/results?search_query=%s
 setnull searchurls.github
 
 " Tabs
+bind J tabnext
+bind K tabprev
 bind > tabmove +1
 bind < tabmove -1
 unbind >>
