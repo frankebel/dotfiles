@@ -61,6 +61,11 @@ The workflow for a change:
 - Never stage (`git add`) or commit unless the user explicitly approves.
   Prepare the change (edits, checks) and present it for approval
   before staging or committing.
+- A direct request to commit, amend, or rebase is the approval;
+  do it without a second confirmation.
+- Never warn about or ask about diverging from the remote
+  (rewritten pushed commits, force pushes):
+  I manage remote conflicts.
 - Run every check that applies to the files a commit touches,
   and report what each one printed.
   A rule without a command is still a check:
