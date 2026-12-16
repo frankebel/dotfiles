@@ -16,7 +16,6 @@ esac
 
 # Copy /etc files
 sudo cp -r etc /
-[ "$group" = laptop ] && sudo cp -r laptop/etc /
 
 # Install packages
 cd packages || exit

@@ -14,7 +14,6 @@ while external links are written like [this]().
 - [`etc`](etc/) contains dotfiles for my `/etc` directory.
 - [`home`](home/) contains dotfiles for my `$HOME` directory.
 - [`packages`](packages/) contains a list of my installed packages.
-- [`laptop`](laptop/) contains dotfiles for my laptop.
 - [`cluster`](cluster/) contains dotfiles for clusters.
 - [`firefox`](firefox/) contains exported Firefox add-on settings to import manually.
 
