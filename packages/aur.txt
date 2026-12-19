@@ -1,5 +1,5 @@
 basedpyright
-firefox-tridactyl-native
+firefox-tridactyl-native-bin
 juliaup
 ltex-ls-plus-bin
 pandoc-bin
