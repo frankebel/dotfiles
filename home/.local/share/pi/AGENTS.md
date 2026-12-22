@@ -164,6 +164,8 @@ The pi config directory is given by the `PI_CODING_AGENT_DIR` environment variab
   s & mask   0 0 0 1
   ```
 
+- For Feynman diagrams, follow the `feynman-sketch` skill.
+
 ## Tests
 
 - Run the tests that cover your change,
