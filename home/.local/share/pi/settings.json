@@ -21,6 +21,7 @@
   "packages": [
     "git:github.com/ayghri/i-have-adhd@v0.5.0",
     "npm:@dietrichgebert/ponytail",
+    "npm:pi-better-render",
     "npm:pi-claude-bridge",
     "npm:pi-web-access"
   ],
