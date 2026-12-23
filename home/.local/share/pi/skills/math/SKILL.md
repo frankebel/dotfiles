@@ -37,6 +37,25 @@ description: >-
   and those that are variables or indices italic:
   `$T_\mathrm{K}$`, `$n_\mathrm{bath}$`, but `$n_k$`, `$\Sigma_{ij}$`.
 
+## Math in Chat Replies
+
+pi-better-render draws the formulas in a reply as MathJax images in the terminal.
+
+- Write a derivation as `$$\begin{aligned} … \end{aligned}$$` instead of `align`,
+  with the step number and name as text in a third column
+  (`&& (1.2)\ \text{divide by } a`),
+  since `aligned` does not allow `\tag`.
+- Keep a display block at most 24 terminal rows high, about 7 lines with fractions.
+  Split a longer derivation into consecutive blocks and continue the numbering.
+- Keep an inline formula, also in a table cell, one text row high:
+  write fractions with a slash (`$a/b$`), never `\frac` or `\dfrac`,
+  and move anything taller to a display block on lines of its own, outside tables,
+  since `$$…$$` inside a sentence or table cell is still inline.
+- Keep an inline formula on one source line,
+  and never end it with an escaped character (`\}`, `\|`, `\,`, `\%`),
+  either of which makes the renderer show the raw source:
+  write `\lbrace … \rbrace` and `\lVert … \rVert` instead.
+
 ## Math in Comments
 
 - Write math in code comments and plain-text docstrings in LaTeX-like notation
