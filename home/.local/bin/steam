@@ -2,4 +2,6 @@
 # Launch steam without cluttering HOME
 [ -d "$XDG_DATA_HOME/Steam" ] || mkdir -p "$XDG_DATA_HOME/Steam"
 HOME="$XDG_DATA_HOME/Steam"
+# Wayland for HDR, opt out with PROTON_ENABLE_WAYLAND=0
+export PROTON_ENABLE_WAYLAND=1
 exec /usr/lib/steam/steam "$@"
