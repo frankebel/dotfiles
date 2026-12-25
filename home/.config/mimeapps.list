@@ -8,3 +8,5 @@ text/plain=nvim.desktop
 x-scheme-handler/http=firefox.desktop
 x-scheme-handler/https=firefox.desktop
 x-scheme-handler/mailto=neomutt.desktop
+x-scheme-handler/steam=steam.desktop
+x-scheme-handler/steamlink=steam.desktop
