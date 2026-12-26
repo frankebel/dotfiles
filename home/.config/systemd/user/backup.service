@@ -5,4 +5,6 @@ Description=Back up personal data with restic
 
 [Service]
 Type=oneshot
+Environment=GOMAXPROCS=1
+CPUWeight=idle
 ExecStart=%h/.local/bin/backup
