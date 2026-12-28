@@ -22,7 +22,7 @@
     "git:github.com/ayghri/i-have-adhd@v0.5.0",
     "npm:@dietrichgebert/ponytail@5.4.0",
     "npm:pi-better-render@0.6.1",
-    "npm:pi-claude-bridge@0.13.3",
+    "npm:pi-claude-bridge@0.13.4",
     "npm:pi-web-access@0.49.0"
   ],
   "theme": "catppuccin-mocha",
