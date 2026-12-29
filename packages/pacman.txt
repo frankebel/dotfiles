@@ -29,7 +29,6 @@ grim
 hypridle
 hyprland
 hyprlock
-hyprsunset
 imagemagick
 imv
 inkscape

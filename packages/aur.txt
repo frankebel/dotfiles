@@ -6,4 +6,5 @@ pandoc-bin
 pi
 shellcheck-bin
 tessen
+wlsunset-git
 yay
