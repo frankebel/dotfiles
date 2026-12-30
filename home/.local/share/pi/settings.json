@@ -2,13 +2,13 @@
   "branchSummary": {
     "skipPrompt": true
   },
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultProvider": "claude-bridge",
   "enabledModels": [
     "aqueduct/deepseek-v4-vision-exp-284b",
     "aqueduct/glm-5.3-744b-experimental",
     "claude-bridge/claude-fable-5-2",
-    "claude-bridge/claude-opus-5-5"
+    "claude-bridge/claude-opus-5-6"
   ],
   "hideThinkingBlock": true,
   "lastChangelogVersion": "1.12.0",
@@ -16,7 +16,7 @@
     "aqueduct/deepseek-v4-vision-exp-284b": "max",
     "aqueduct/glm-5.3-744b-experimental": "max",
     "claude-bridge/claude-fable-5-2": "high",
-    "claude-bridge/claude-opus-5-5": "high"
+    "claude-bridge/claude-opus-5-6": "high"
   },
   "packages": [
     "git:github.com/ayghri/i-have-adhd@v0.5.0",
