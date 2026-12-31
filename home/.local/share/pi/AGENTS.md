@@ -44,8 +44,9 @@
 
 The workflow for a change:
 
-1. Read `CONTRIBUTING.md` in the repository root, if it exists, and follow it;
-   where it conflicts with these rules, it wins.
+1. Read `AGENTS.md` and `CONTRIBUTING.md` in the repository root, if they exist,
+   and follow them, also when the repository is outside the working directory;
+   where they conflict with these rules, they win.
 2. Open a branch.
 3. Implement one fix or feature, with its tests.
 4. Run the checks that apply (tests, `runic`, `jetls`, formatters),
