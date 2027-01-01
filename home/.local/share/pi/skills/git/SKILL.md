@@ -69,16 +69,18 @@ description: >-
 - Write no Unicode super- or subscripts in commit messages:
   `4f5/2`, not `4f₅/₂`.
 - Keep commits atomic: one logical change per commit.
-- Write the header only.
-  Add a body when the diff alone would mislead:
-  a breaking change,
-  a non-obvious physics or numerics reason,
-  or a fix whose cause is not visible in the changed lines.
+- Say in the header what the change achieves, in at most 72 characters:
+  `feat(cli): resume interrupted downloads`,
+  not ``refactor(cli): replace `requests` with `httpx` ``.
+  Name the mechanics only when behavior stays the same, as in a pure refactor.
+- Explain in the body why the change was made:
+  the problem, and why this solution when that is not obvious.
+  Keep it to one or two sentences unless the reason needs more,
+  and never restate what the diff already shows.
+  Write the header only when it leaves no question open, as for a typo or a version update.
   The body serves a future reader of `git log`,
   not the reviewer of the current conversation.
   Leave out what belongs in the pull request or the changelog.
-- Tell the reader why (and add context),
-  never restate what the diff already shows.
 - Break commit and pull request bodies like Markdown:
   one sentence per line, broken at commas or phrase boundaries,
   never wrapped at a fixed column such as 72.
