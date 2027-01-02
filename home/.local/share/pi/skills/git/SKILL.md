@@ -81,6 +81,7 @@ description: >-
   The body serves a future reader of `git log`,
   not the reviewer of the current conversation.
   Leave out what belongs in the pull request or the changelog.
+- Recheck the message against the whole diff when the scope of the change grows.
 - Break commit and pull request bodies like Markdown:
   one sentence per line, broken at commas or phrase boundaries,
   never wrapped at a fixed column such as 72.
